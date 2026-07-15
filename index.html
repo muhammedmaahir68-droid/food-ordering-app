@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaat Corner — Order Online</title>
+<meta name="description" content="Order fresh chaat and street-food favorites online. Pani puri, bhel puri, sev puri, samosa chaat, and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FBF3E4;
+    --paper: #FFFBF2;
+    --ink: #2B2016;
+    --muted: #7A6A54;
+    --brick: #C0392B;
+    --brick-dark: #9C2E22;
+    --turmeric: #E8A93A;
+    --turmeric-dark: #C88B22;
+    --leaf: #4C7A4A;
+    --line: #E7D9BE;
+    --font-display: 'Baloo 2', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream); color:var(--ink); font-family:var(--font-body);
+    line-height:1.6; padding-bottom:70px;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--turmeric); color:var(--ink);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--brick); outline-offset:2px;}
+
+  /* Decorative dotted border strip used as a "papad/rangoli" motif */
+  .strip{
+    height:10px;
+    background-image:radial-gradient(circle, var(--brick) 3px, transparent 3px);
+    background-size:20px 10px;
+    background-position:center;
+    opacity:0.55;
+  }
+
+  /* HEADER */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper); border-bottom:2px solid var(--ink);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; font-size:24px;}
+  .brand .dot{width:10px; height:10px; border-radius:50%; background:var(--brick);}
+  .navlinks{display:flex; gap:26px; font-weight:600; font-size:14.5px;}
+  .navlinks a{opacity:0.8; transition:opacity .2s;}
+  .navlinks a:hover{opacity:1; color:var(--brick);}
+  .cart-btn{
+    display:flex; align-items:center; gap:8px; background:var(--brick); color:#fff;
+    font-family:var(--font-display); font-weight:700; font-size:15px;
+    border:none; padding:10px 18px; border-radius:100px; cursor:pointer; transition:transform .15s, background .2s;
+  }
+  .cart-btn:hover{background:var(--brick-dark); transform:translateY(-1px);}
+  .cart-count{background:var(--turmeric); color:var(--ink); border-radius:50%; width:22px; height:22px; display:flex; align-items:center; justify-content:center; font-size:12px; font-family:var(--font-body); font-weight:700;}
+  @media(max-width:760px){ .navlinks{display:none;} }
+
+  /* HERO */
+  .hero{padding:64px 0 48px; position:relative; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;}
+  .hero-tag{
+    display:inline-block; font-family:var(--font-body); font-weight:700; font-size:12.5px;
+    letter-spacing:1px; text-transform:uppercase; color:var(--brick);
+    background:rgba(192,57,43,0.09); padding:6px 14px; border-radius:100px; margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:var(--font-display); font-weight:800; font-size:clamp(38px,5.5vw,62px);
+    line-height:1.05; color:var(--ink); margin-bottom:18px;
+  }
+  .hero h1 span{color:var(--brick);}
+  .hero p{color:var(--muted); font-size:17px; max-width:460px; margin-bottom:28px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-display); font-weight:700; font-size:15.5px;
+    padding:13px 26px; border-radius:100px; border:2px solid var(--ink); transition:.2s; display:inline-block;
+  }
+  .btn.solid{background:var(--ink); color:var(--paper);}
+  .btn.solid:hover{background:var(--brick); border-color:var(--brick);}
+  .btn.outline{background:transparent; color:var(--ink);}
+  .btn.outline:hover{background:var(--ink); color:var(--paper);}
+  .hero-art{
+    aspect-ratio:1/1; background:var(--turmeric); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:120px;
+    border:3px dashed var(--ink); position:relative;
+  }
+  .hero-art span{transform:rotate(-8deg);}
+  @media(max-width:820px){ .hero-grid{grid-template-columns:1fr;} .hero-art{max-width:280px; margin:0 auto; font-size:90px;} }
+
+  /* MENU */
+  section{padding:56px 0;}
+  .sec-head{margin-bottom:34px;}
+  .sec-head .kicker{font-weight:700; font-size:12.5px; letter-spacing:1px; text-transform:uppercase; color:var(--brick); display:block; margin-bottom:8px;}
+  .sec-head h2{font-family:var(--font-display); font-weight:800; font-size:clamp(26px,4vw,36px);}
+
+  .cat-tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px;}
+  .cat-tab{
+    font-family:var(--font-display); font-weight:600; font-size:14px;
+    padding:9px 18px; border-radius:100px; border:2px solid var(--ink); cursor:pointer;
+    background:transparent; color:var(--ink); transition:.2s;
+  }
+  .cat-tab.active, .cat-tab:hover{background:var(--ink); color:var(--paper);}
+
+  .menu-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .item-card{
+    background:var(--paper); border:2px solid var(--ink); border-radius:16px; overflow:hidden;
+    display:flex; flex-direction:column; transition:transform .2s, box-shadow .2s;
+  }
+  .item-card:hover{transform:translateY(-4px); box-shadow:6px 6px 0 var(--ink);}
+  .item-media{
+    height:120px; display:flex; align-items:center; justify-content:center; font-size:52px;
+    background:var(--cream); border-bottom:2px solid var(--ink);
+  }
+  .item-body{padding:18px 18px 20px; display:flex; flex-direction:column; flex:1;}
+  .item-body h3{font-family:var(--font-display); font-weight:700; font-size:19px; margin-bottom:6px;}
+  .item-body p{color:var(--muted); font-size:13.5px; margin-bottom:16px; flex:1;}
+  .item-foot{display:flex; align-items:center; justify-content:space-between;}
+  .price{font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--brick);}
+  .add-btn{
+    font-family:var(--font-display); font-weight:700; font-size:13.5px; color:#fff;
+    background:var(--leaf); border:none; padding:8px 16px; border-radius:100px; cursor:pointer; transition:.2s;
+  }
+  .add-btn:hover{background:#3c6339;}
+  .qty-stepper{display:flex; align-items:center; gap:10px; background:var(--leaf); border-radius:100px; padding:4px 6px;}
+  .qty-stepper button{
+    width:26px; height:26px; border-radius:50%; border:none; background:#fff; color:var(--leaf);
+    font-weight:800; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .qty-stepper span{color:#fff; font-family:var(--font-display); font-weight:700; min-width:16px; text-align:center;}
+  .spicy{font-size:11px; color:var(--brick); font-weight:700;}
+
+  @media(max-width:900px){ .menu-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:560px){ .menu-grid{grid-template-columns:1fr;} }
+
+  /* ABOUT STRIP */
+  .about-strip{background:var(--ink); color:var(--cream); padding:56px 0;}
+  .about-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px; text-align:center;}
+  .about-grid .num{font-family:var(--font-display); font-weight:800; font-size:38px; color:var(--turmeric);}
+  .about-grid .lbl{font-size:13px; color:var(--cream); opacity:0.75; margin-top:6px;}
+  @media(max-width:700px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* CART DRAWER */
+  .overlay{
+    position:fixed; inset:0; background:rgba(43,32,22,0.5); z-index:90;
+    opacity:0; pointer-events:none; transition:opacity .25s;
+  }
+  .overlay.open{opacity:1; pointer-events:auto;}
+  .cart-drawer{
+    position:fixed; top:0; right:0; height:100%; width:min(420px,92vw); background:var(--paper);
+    z-index:91; transform:translateX(100%); transition:transform .3s ease; display:flex; flex-direction:column;
+    border-left:2px solid var(--ink);
+  }
+  .cart-drawer.open{transform:translateX(0);}
+  .cart-head{display:flex; align-items:center; justify-content:space-between; padding:20px 22px; border-bottom:2px solid var(--ink);}
+  .cart-head h3{font-family:var(--font-display); font-weight:800; font-size:22px;}
+  .cart-close{background:none; border:none; font-size:26px; cursor:pointer; color:var(--ink); line-height:1;}
+  .cart-items{flex:1; overflow-y:auto; padding:16px 22px;}
+  .cart-empty{color:var(--muted); text-align:center; padding:60px 20px; font-size:14.5px;}
+  .cart-line{display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .cart-line .ci-emoji{font-size:28px;}
+  .cart-line .ci-info{flex:1;}
+  .cart-line .ci-name{font-family:var(--font-display); font-weight:700; font-size:15px;}
+  .cart-line .ci-price{color:var(--muted); font-size:12.5px;}
+  .cart-line .ci-remove{background:none; border:none; color:var(--brick); font-size:12px; font-weight:700; cursor:pointer; margin-top:4px;}
+  .cart-foot{padding:20px 22px; border-top:2px solid var(--ink);}
+  .cart-total-row{display:flex; justify-content:space-between; font-family:var(--font-display); font-weight:700; font-size:18px; margin-bottom:16px;}
+  .checkout-form{display:flex; flex-direction:column; gap:10px; margin-bottom:14px;}
+  .checkout-form input, .checkout-form textarea{
+    font-family:var(--font-body); font-size:14px; padding:10px 12px; border:2px solid var(--ink);
+    border-radius:8px; background:var(--cream); color:var(--ink);
+  }
+  .checkout-form textarea{resize:vertical; min-height:50px;}
+  .whatsapp-btn{
+    width:100%; background:#25D366; color:#fff; border:none; border-radius:100px;
+    font-family:var(--font-display); font-weight:700; font-size:15.5px; padding:13px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px; transition:.2s;
+  }
+  .whatsapp-btn:hover{background:#1eb956;}
+  .whatsapp-btn:disabled{background:#B7C8BE; cursor:not-allowed;}
+  .cart-note{font-size:11.5px; color:var(--muted); text-align:center; margin-top:10px;}
+
+  footer{background:var(--ink); color:var(--cream); text-align:center; padding:28px 0; font-size:13px; opacity:0.85;}
+
+  @media(prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .item-card, .cart-drawer, .overlay, .add-btn, .btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><span class="dot"></span>Chaat Corner</div>
+      <div class="navlinks">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#location">Location</a>
+      </div>
+      <button class="cart-btn" id="openCart" aria-label="Open cart">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<div class="strip"></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-tag">Fresh · Made to order</span>
+      <h1>Street food you<br>crave, <span>delivered</span></h1>
+      <p>Pani puri, bhel puri, sev puri and more — made fresh when you order. Add to cart and check out straight to WhatsApp, no app download needed.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn solid">Order Now</a>
+        <a href="#about" class="btn outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-art"><span>🥘</span></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">The Menu</span>
+      <h2>Pick your favorites</h2>
+    </div>
+
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" data-cat="all">All</button>
+      <button class="cat-tab" data-cat="chaat">Chaat</button>
+      <button class="cat-tab" data-cat="puri">Puri</button>
+      <button class="cat-tab" data-cat="snacks">Snacks</button>
+      <button class="cat-tab" data-cat="drinks">Drinks</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<div class="strip"></div>
+
+<section class="about-strip" id="about">
+  <div class="wrap about-grid">
+    <div><div class="num">100%</div><div class="lbl">Made fresh to order</div></div>
+    <div><div class="num">15+</div><div class="lbl">Items on the menu</div></div>
+    <div><div class="num">0</div><div class="lbl">App downloads needed</div></div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap sec-head">
+    <span class="kicker">Find Us</span>
+    <h2>Order for pickup or delivery</h2>
+    <p style="color:var(--muted); margin-top:10px; max-width:520px;">Add items to your cart, tap checkout, and your order goes straight to us on WhatsApp with everything filled in — just hit send.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Chaat Corner · Built as a static site for AWS S3 hosting</div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h3>Your Order</h3>
+    <button class="cart-close" id="closeCart" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your cart is empty.<br>Add some chaat! 🥙</div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <div class="checkout-form">
+      <input type="text" id="custName" placeholder="Your name">
+      <input type="tel" id="custPhone" placeholder="Phone number">
+      <textarea id="custAddr" placeholder="Delivery address / pickup note"></textarea>
+    </div>
+    <button class="whatsapp-btn" id="checkoutBtn" disabled>📲 Order via WhatsApp</button>
+    <div class="cart-note">Sends your order details straight to our WhatsApp — we'll confirm and let you know the pickup/delivery time.</div>
+  </div>
+</aside>
+
+<script>
+  // ---- CONFIG ----
+  // TODO: replace with the shop's WhatsApp number, country code + number, no + or spaces
+  const WHATSAPP_NUMBER = "919999999999";
+
+  const MENU = [
+    {id:1, cat:"puri", name:"Pani Puri", price:60, emoji:"🥟", desc:"Crisp puris, spicy-tangy mint water, tamarind chutney.", spicy:true},
+    {id:2, cat:"puri", name:"Dahi Puri", price:70, emoji:"🥣", desc:"Puris loaded with curd, sev, and sweet chutney.", spicy:false},
+    {id:3, cat:"puri", name:"Sev Puri", price:65, emoji:"🍽️", desc:"Flat puris topped with potato, onion, chutneys, and sev.", spicy:true},
+    {id:4, cat:"chaat", name:"Bhel Puri", price:55, emoji:"🥗", desc:"Puffed rice, veggies, tangy tamarind chutney, sev.", spicy:false},
+    {id:5, cat:"chaat", name:"Aloo Tikki Chaat", price:75, emoji:"🥔", desc:"Crisp potato patties topped with curd and chutneys.", spicy:true},
+    {id:6, cat:"chaat", name:"Samosa Chaat", price:80, emoji:"🥮", desc:"Crushed samosa, chole, curd, chutneys, sev.", spicy:true},
+    {id:7, cat:"chaat", name:"Ragda Pattice", price:85, emoji:"🍲", desc:"Potato patties in a spicy white pea curry.", spicy:true},
+    {id:8, cat:"snacks", name:"Vada Pav", price:45, emoji:"🍔", desc:"Spiced potato fritter in a soft bun with chutneys.", spicy:true},
+    {id:9, cat:"snacks", name:"Corn Chaat", price:60, emoji:"🌽", desc:"Boiled corn tossed with lemon, spices, and herbs.", spicy:false},
+    {id:10, cat:"snacks", name:"Masala Papad", price:40, emoji:"🫓", desc:"Roasted papad topped with onion, tomato, chaat masala.", spicy:false},
+    {id:11, cat:"drinks", name:"Masala Chaas", price:35, emoji:"🥛", desc:"Spiced buttermilk, chilled and refreshing.", spicy:false},
+    {id:12, cat:"drinks", name:"Jaljeera", price:35, emoji:"🍹", desc:"Tangy cumin-mint cooler, served ice cold.", spicy:false},
+    {id:13, cat:"drinks", name:"Sweet Lassi", price:50, emoji:"🥤", desc:"Thick, creamy, lightly sweetened yogurt drink.", spicy:false},
+  ];
+
+  let cart = {}; // id -> qty
+  let activeCat = "all";
+
+  const menuGrid = document.getElementById('menuGrid');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+  const cartCountEl = document.getElementById('cartCount');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+
+  function renderMenu(){
+    const items = activeCat === "all" ? MENU : MENU.filter(m => m.cat === activeCat);
+    menuGrid.innerHTML = items.map(item => {
+      const qty = cart[item.id] || 0;
+      return `
+        <div class="item-card">
+          <div class="item-media">${item.emoji}</div>
+          <div class="item-body">
+            <h3>${item.name}</h3>
+            <p>${item.desc}${item.spicy ? ' <span class="spicy">🌶 Spicy</span>' : ''}</p>
+            <div class="item-foot">
+              <span class="price">₹${item.price}</span>
+              ${qty === 0
+                ? `<button class="add-btn" data-add="${item.id}">Add</button>`
+                : `<div class="qty-stepper">
+                     <button data-dec="${item.id}">−</button>
+                     <span>${qty}</span>
+                     <button data-inc="${item.id}">+</button>
+                   </div>`}
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderCart(){
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+    if(ids.length === 0){
+      cartItemsEl.innerHTML = `<div class="cart-empty">Your cart is empty.<br>Add some chaat! 🥙</div>`;
+      checkoutBtn.disabled = true;
+    } else {
+      cartItemsEl.innerHTML = ids.map(id => {
+        const item = MENU.find(m => m.id == id);
+        const qty = cart[id];
+        return `
+          <div class="cart-line">
+            <span class="ci-emoji">${item.emoji}</span>
+            <div class="ci-info">
+              <div class="ci-name">${item.name} × ${qty}</div>
+              <div class="ci-price">₹${item.price * qty}</div>
+              <button class="ci-remove" data-remove="${id}">Remove</button>
+            </div>
+          </div>`;
+      }).join('');
+      checkoutBtn.disabled = false;
+    }
+    const total = ids.reduce((sum,id) => sum + MENU.find(m=>m.id==id).price * cart[id], 0);
+    const count = ids.reduce((sum,id) => sum + cart[id], 0);
+    cartTotalEl.textContent = `₹${total}`;
+    cartCountEl.textContent = count;
+  }
+
+  function addItem(id){ cart[id] = (cart[id]||0) + 1; renderMenu(); renderCart(); }
+  function decItem(id){ cart[id] = Math.max(0,(cart[id]||0) - 1); renderMenu(); renderCart(); }
+  function removeItem(id){ cart[id] = 0; renderMenu(); renderCart(); }
+
+  menuGrid.addEventListener('click', e => {
+    if(e.target.dataset.add) addItem(e.target.dataset.add);
+    if(e.target.dataset.inc) addItem(e.target.dataset.inc);
+    if(e.target.dataset.dec) decItem(e.target.dataset.dec);
+  });
+  cartItemsEl.addEventListener('click', e => {
+    if(e.target.dataset.remove) removeItem(e.target.dataset.remove);
+  });
+
+  document.getElementById('catTabs').addEventListener('click', e => {
+    if(!e.target.classList.contains('cat-tab')) return;
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    e.target.classList.add('active');
+    activeCat = e.target.dataset.cat;
+    renderMenu();
+  });
+
+  // Cart drawer open/close
+  const overlay = document.getElementById('overlay');
+  const drawer = document.getElementById('cartDrawer');
+  function openCart(){ overlay.classList.add('open'); drawer.classList.add('open'); }
+  function closeCart(){ overlay.classList.remove('open'); drawer.classList.remove('open'); }
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  overlay.addEventListener('click', closeCart);
+
+  // WhatsApp checkout
+  checkoutBtn.addEventListener('click', () => {
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+    if(ids.length === 0) return;
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const addr = document.getElementById('custAddr').value.trim();
+
+    let msg = `Hi Chaat Corner! I'd like to order:%0A%0A`;
+    let total = 0;
+    ids.forEach(id => {
+      const item = MENU.find(m => m.id == id);
+      const qty = cart[id];
+      const lineTotal = item.price * qty;
+      total += lineTotal;
+      msg += `• ${item.name} x${qty} — ₹${lineTotal}%0A`;
+    });
+    msg += `%0ATotal: ₹${total}%0A%0A`;
+    if(name) msg += `Name: ${name}%0A`;
+    if(phone) msg += `Phone: ${phone}%0A`;
+    if(addr) msg += `Address/Note: ${addr}%0A`;
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+  });
+
+  renderMenu();
+  renderCart();
+</script>
+
+</body>
+</html>
